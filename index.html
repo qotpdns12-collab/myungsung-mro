@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0C141D">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="(주)명성종합상사 — 시화유통상가 25동 112호. 공업용 랩(스트레치필름)·스파이럴탭·보루(면보루) 주력 직납. 시화·반월·안산·화성·평택·음성 공단 산업자재·MRO 원스톱 직납. 품목을 고르고 견적 요청 문구를 복사해 카톡·문자·이메일로 보내세요.">
+<meta name="description" content="(주)명성종합상사 — 시화유통상가 25동 112호. 각종 공구·포장자재·안전용품·용접/연마·볼트/철물·배관/약품 등 산업용 잡자재(MRO) 전 품목 취급. 크레텍 전자카탈로그 연동 견적. 시화·안산·인천·화성·평택 직납.">
 <title>명성종합상사 | 공단 산업자재·MRO 직납</title>
 <style>
 /* ==========================================================================
@@ -238,17 +238,56 @@ input:focus-visible, textarea:focus-visible { outline: none; }
 }
 .sec-head p { margin-top: 10px; max-width: 64ch; color: var(--on-ground-muted); font-size: 14.5px; line-height: 1.6; }
 
-/* ---------- main3 : 주력 품목 3종 ---------- */
+/* ---------- main3 : 주력 취급 분야 ---------- */
 .main3-sec { padding-top: 34px; }
 @media (min-width: 960px) { .main3-sec { padding-top: 48px; } }
 .main3-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
-@media (min-width: 620px) { .main3-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } }
-.item.maincard { min-height: 148px; padding: 15px 15px 13px; }
+@media (min-width: 620px) { .main3-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+@media (min-width: 1040px) { .main3-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } }
+.item.maincard { min-height: 148px; padding: 15px 15px 13px; text-align: left; }
 @media (min-width: 620px) { .item.maincard { min-height: 168px; padding: 18px 18px 15px; gap: 5px; } }
 .item.maincard .item-name { font-size: 18px; }
-@media (min-width: 620px) { .item.maincard .item-name { font-size: 20px; } }
+@media (min-width: 620px) { .item.maincard .item-name { font-size: 19px; } }
 .item.maincard .item-spec { font-size: 13px; }
 .item.maincard .pick-txt, .item.maincard .item-unit { font-size: 13px; }
+.hero-main { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+@media (min-width: 620px) { .hero-main { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } }
+
+/* ---------- ebook : 크레텍 전자카탈로그 ---------- */
+.ebook-card {
+  background: var(--panel);
+  border: 1px solid rgba(255, 107, 26, .45);
+  border-radius: 20px;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+@media (min-width: 860px) {
+  .ebook-card { grid-template-columns: 1.05fr 1fr; padding: 26px 28px; align-items: center; gap: 28px; }
+}
+.ebook-copy h3 { font-size: 20px; font-weight: 800; color: #FFFFFF; line-height: 1.3; margin-top: 8px; }
+.ebook-copy p { font-size: 14px; line-height: 1.6; color: var(--on-ground-muted); margin-top: 8px; }
+.ebook-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 26px; padding: 0 10px; border-radius: 999px;
+  background: rgba(255, 107, 26, .18); border: 1px solid rgba(255, 107, 26, .5);
+  color: #FFC19E; font-size: 12px; font-weight: 800; letter-spacing: .02em;
+}
+.ebook-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.ebook-form {
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid var(--steel-line);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ebook-form-title { font-size: 14px; font-weight: 800; color: #FFFFFF; }
+.ebook-form-sub { font-size: 12.5px; color: var(--on-ground-muted); margin-top: -4px; }
+.ebook-row { display: grid; grid-template-columns: 1fr 78px; gap: 8px; }
+.ebook-form .inp { width: 100%; }
 
 /* ---------- why ---------- */
 .why-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
@@ -528,8 +567,8 @@ input:focus-visible, textarea:focus-visible { outline: none; }
       <span class="brand-name"><strong>명성종합상사</strong><small>공단 산업자재 · MRO</small></span>
     </a>
     <nav class="top-nav" aria-label="페이지 바로가기">
-      <a href="#main3">주력품목</a>
-      <a href="#why">강점</a>
+      <a href="#main3">취급분야</a>
+      <a href="#ebook">전자카탈로그</a>
       <a href="#catalog">취급품목</a>
       <a href="#quote">견적서</a>
       <a href="#area">납품권역</a>
@@ -558,17 +597,21 @@ input:focus-visible, textarea:focus-visible { outline: none; }
         </p>
         <h1 id="heroTitle">
           <span class="co">(주)명성종합상사</span>
-          <span class="tag">랩 · 스파이럴탭 · 보루<br><em>공단 주력 직납 파트너</em></span>
+          <span class="tag">각종 공구 · 포장자재<br><em>산업용 잡자재 전 품목 직납</em></span>
         </h1>
-        <p class="hero-desc">공업용 랩(스트레치필름) · 스파이럴탭(OSG·야마와) · 보루(면보루)를 주력으로 공구·안전·포장·용접·약품까지 공단에서 쓰는 산업자재를 한곳에서 납품합니다. 시화·반월공단 당일·익일 직납, 소량부터 대량까지 단가표를 10분 안에 회신합니다.</p>
-        <div class="hero-main" aria-label="주력 품목 바로가기">
-          <a class="hero-chip" href="#main3"><b>01</b><span>공업용 랩</span><small>스트레치필름</small></a>
-          <a class="hero-chip" href="#main3"><b>02</b><span>스파이럴탭</span><small>나사가공 탭</small></a>
-          <a class="hero-chip" href="#main3"><b>03</b><span>보루</span><small>면보루·와이퍼</small></a>
+        <p class="hero-desc">각종 공구·절삭공구부터 포장자재·안전용품·용접/연마재·볼트/철물·배관/약품까지 현장에서 쓰는 거의 모든 산업용 잡자재(MRO)를 한곳에서 납품합니다. 시화·안산·인천·화성·평택 직납, 크레텍 전자카탈로그 상품도 코드만 남겨 주시면 단가를 10분 안에 회신합니다.</p>
+        <div class="hero-main" aria-label="취급 분야 바로가기">
+          <a class="hero-chip" href="#catalog" data-jump-cat="tool"><b>01</b><span>각종 공구</span><small>수·전동·절삭·측정</small></a>
+          <a class="hero-chip" href="#catalog" data-jump-cat="pack"><b>02</b><span>포장자재</span><small>랩·테이프·발포지·보루</small></a>
+          <a class="hero-chip" href="#catalog" data-jump-cat="safety"><b>03</b><span>안전·용접·철물</span><small>장갑·연마·볼트·약품</small></a>
+          <a class="hero-chip" href="#ebook"><b>04</b><span>전자카탈로그</span><small>크레텍 E-Book 검색</small></a>
         </div>
         <div class="hero-cta">
           <a class="btn orange lg" href="#quote">
             <svg class="glyph" aria-hidden="true"><use href="#glyph-receipt"></use></svg>간편 견적 요청
+          </a>
+          <a class="btn steel lg" href="https://ctx.cretec.kr/CtxApp/ebook/index.do" target="_blank" rel="noopener noreferrer">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg>크레텍 카탈로그
           </a>
           <a class="btn steel lg" href="tel:031-430-2988">
             <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>031-430-2988 전화
@@ -584,42 +627,85 @@ input:focus-visible, textarea:focus-visible { outline: none; }
           <span>mstools.co.kr</span>
         </div>
         <dl class="plate-dl">
-          <div class="plate-main"><dt>주력 품목</dt><dd>공업용 랩 · 스파이럴탭 · 보루<small>스트레치필름 · 나사가공 탭 · 면보루</small></dd></div>
+          <div class="plate-main"><dt>주력 품목</dt><dd>각종 공구 · 포장자재 · MRO 전반<small>안전 · 용접 · 볼트 · 철물 · 배관 · 약품 전 품목</small></dd></div>
           <div><dt>본사·물류</dt><dd>경기도 시흥시 공단1대로 204<small>시화유통상가 25동 112호</small></dd></div>
-          <div><dt>직납 권역</dt><dd>시화 · 반월 · 안산 · 화성 · 평택 · 음성</dd></div>
-          <div><dt>단가 회신</dt><dd><strong class="hot">10분 이내</strong></dd></div>
-          <div><dt>발주·정산</dt><dd>세금계산서 · 월말 정산 협의</dd></div>
+          <div><dt>직납 권역</dt><dd>시화 · 안산 · 인천 · 화성 · 평택</dd></div>
+          <div><dt>전자카탈로그</dt><dd><a href="#ebook" style="color:#FFC19E;text-decoration:underline;">크레텍 E-Book 바로 이용 →</a></dd></div>
+          <div><dt>단가 회신</dt><dd><strong class="hot">10분 이내</strong> · 세금계산서·월말 정산</dd></div>
         </dl>
       </aside>
     </div>
   </section>
 
-  <!-- ===== 주력 품목 3종 ===== -->
+  <!-- ===== 주력 취급 분야 ===== -->
   <section class="section main3-sec" id="main3" aria-labelledby="main3Title">
     <div class="wrap">
       <div class="sec-head">
-        <h2 id="main3Title">주력 직납 품목 3종</h2>
-        <p>공단에서 매일 나가는 랩 · 스파이럴탭 · 보루. 세 품목 모두 상시 보유로 시화·반월공단 당일 직납합니다. 카드를 누르면 견적 바구니에 담깁니다.</p>
+        <h2 id="main3Title">주력 취급 분야 (전 품목 취급)</h2>
+        <p>특정 몇 가지 품목뿐 아니라 공단에서 쓰는 각종 공구·포장자재·산업용 잡자재 전반을 취급합니다. 분야를 누르면 아래 카탈로그로 바로 이동합니다.</p>
       </div>
       <div class="main3-grid">
-        <button type="button" class="item maincard" data-id="m1" data-cat="pack" data-unit="롤" aria-pressed="false">
-          <span class="item-top"><span class="item-cat">포장·소모자재</span> <span class="badge main">주력 품목</span><span class="box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span></span>
-          <span class="item-name">스트레치필름 (공업용 랩)</span>
-          <span class="item-spec">오성 · SQ / 50cm×300m · 50cm×500m · 20~25㎛</span>
-          <span class="item-foot"><span class="pick-txt">담기</span><span class="item-unit">단위 · 롤</span></span>
+        <button type="button" class="item maincard" data-jump-cat="tool">
+          <span class="item-top"><span class="item-cat">전동·수·절삭·측정</span> <span class="badge main">전 품목</span></span>
+          <span class="item-name">각종 공구 · 절삭공구</span>
+          <span class="item-spec">충전·에어공구 · 수공구 · 스파이럴탭 · 드릴 · 측정공구</span>
+          <span class="item-foot"><span class="pick-txt">품목 보기 →</span><span class="item-unit">BOSCH · DeWALT · OSG</span></span>
         </button>
-        <button type="button" class="item maincard" data-id="m2" data-cat="tool" data-unit="EA" aria-pressed="false">
-          <span class="item-top"><span class="item-cat">작업·절삭공구</span> <span class="badge main">주력 품목</span><span class="box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span></span>
-          <span class="item-name">스파이럴탭 (나사가공 탭)</span>
-          <span class="item-spec">M3 ~ M16 · OSG · 야마와(YAMAWA) · HSS</span>
-          <span class="item-foot"><span class="pick-txt">담기</span><span class="item-unit">단위 · EA</span></span>
+        <button type="button" class="item maincard" data-jump-cat="pack">
+          <span class="item-top"><span class="item-cat">출하·현장 소모품</span> <span class="badge main">전 품목</span></span>
+          <span class="item-name">포장자재 · 소모자재</span>
+          <span class="item-spec">공업용 랩 · OPP테이프 · 발포지/에어캡 · PP밴드 · 보루 · 마대</span>
+          <span class="item-foot"><span class="pick-txt">품목 보기 →</span><span class="item-unit">오성 · SQ · 3M</span></span>
         </button>
-        <button type="button" class="item maincard" data-id="m3" data-cat="pack" data-unit="kg" aria-pressed="false">
-          <span class="item-top"><span class="item-cat">포장·소모자재</span> <span class="badge main">주력 품목</span><span class="box" aria-hidden="true"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span></span>
-          <span class="item-name">산업용 보루</span>
-          <span class="item-spec">백면보루 · 칼라보루 · 와이퍼 / 1kg·5kg·10kg 포</span>
-          <span class="item-foot"><span class="pick-txt">담기</span><span class="item-unit">단위 · kg</span></span>
+        <button type="button" class="item maincard" data-jump-cat="safety">
+          <span class="item-top"><span class="item-cat">작업 보호·가공</span> <span class="badge main">전 품목</span></span>
+          <span class="item-name">안전용품 · 용접 · 연마</span>
+          <span class="item-spec">코팅장갑 · 안전화 · 마스크 · 안전모 · 용접봉 · 절단석 · 페파</span>
+          <span class="item-foot"><span class="pick-txt">품목 보기 →</span><span class="item-unit">용접·연마 동시 출고</span></span>
         </button>
+        <button type="button" class="item maincard" data-jump-cat="bolt">
+          <span class="item-top"><span class="item-cat">체결·설비·케미칼</span> <span class="badge main">전 품목</span></span>
+          <span class="item-name">볼트 · 철물 · 배관 · 약품</span>
+          <span class="item-spec">볼트/너트/앙카 · 철물 · 밸브/부속 · 윤활유 · 방청제 · 아비타5000</span>
+          <span class="item-foot"><span class="pick-txt">품목 보기 →</span><span class="item-unit">MRO 원스톱 납품</span></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 크레텍 전자카탈로그 (E-Book) ===== -->
+  <section class="section" id="ebook" aria-labelledby="ebookTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="ebookTitle">크레텍 전자카탈로그 (E-Book)</h2>
+        <p>아래 대표 목록에 없는 공구·규격은 크레텍 공식 전자카탈로그에서 직접 검색해 보세요. 상품코드나 페이지 번호만 알려 주시면 명성종합상사 단가로 빠르게 회신해 드립니다.</p>
+      </div>
+      <div class="ebook-card">
+        <div class="ebook-copy">
+          <span class="ebook-badge">CRETEC E-BOOK 연동</span>
+          <h3>수만 가지 공구·산업자재를<br>전자카탈로그에서 바로 찾아보세요</h3>
+          <p>크레텍(CRETEC) 전자카탈로그에서 브랜드·품명·규격을 확인하신 뒤, 오른쪽 칸에 상품코드(또는 페이지)와 수량을 넣어 견적 바구니에 담아 주세요.</p>
+          <div class="ebook-actions">
+            <a class="btn orange lg" href="https://ctx.cretec.kr/CtxApp/ebook/index.do" target="_blank" rel="noopener noreferrer">
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg>크레텍 전자카탈로그 열기 ↗
+            </a>
+            <a class="btn steel lg" href="#quote">
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-receipt"></use></svg>담은 견적서 보기
+            </a>
+          </div>
+        </div>
+        <div class="ebook-form" aria-label="크레텍 카탈로그 상품 바로 담기">
+          <div class="ebook-form-title">카탈로그에서 찾은 상품 바로 담기</div>
+          <div class="ebook-form-sub">상품코드나 페이지 번호만 적어도 괜찮습니다.</div>
+          <input class="inp" id="ebCode" type="text" autocomplete="off" placeholder="상품코드 또는 페이지 (예: p.625 / 스마토 볼트커터)">
+          <div class="ebook-row">
+            <input class="inp" id="ebName" type="text" autocomplete="off" placeholder="품명 · 규격 (선택)">
+            <input class="inp" id="ebQty" type="text" inputmode="numeric" autocomplete="off" value="1" maxlength="5" aria-label="수량">
+          </div>
+          <button class="btn orange block" id="ebAdd" type="button">
+            <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>견적 바구니에 담기
+          </button>
+        </div>
       </div>
     </div>
   </section>
@@ -629,28 +715,28 @@ input:focus-visible, textarea:focus-visible { outline: none; }
     <div class="wrap">
       <div class="sec-head">
         <h2 id="whyTitle">공단 구매 담당자의 일을 줄이는 4가지</h2>
-        <p>시화유통상가 매장에서 랩·스파이럴탭·보루부터 공구·약품까지 한 번에 챙겨 납품합니다.</p>
+        <p>시화유통상가 매장에서 각종 공구·포장자재부터 안전·용접·철물·약품까지 한 번에 챙겨 납품합니다.</p>
       </div>
       <div class="why-grid">
         <article class="why-card">
           <div class="why-top"><svg class="glyph" aria-hidden="true"><use href="#glyph-map-pin"></use></svg><span class="why-no">01</span></div>
-          <h3>랩·스파이럴탭·보루, 바로 출고</h3>
-          <p>시화유통상가 25동 112호 직영 매장에 주력 3종을 상시 보유합니다. 공단1대로 매장에서 긴급 자재를 바로 출고하고 시화·반월공단은 당일·익일 직납합니다.</p>
+          <h3>공구 · 포장자재 · 잡자재 빠른 출고</h3>
+          <p>시화유통상가 25동 112호 직영 매장에서 현장에 필요한 긴급 자재를 바로 출고하고 시화·안산·인천·화성·평택으로 신속하게 직납합니다.</p>
         </article>
         <article class="why-card">
           <div class="why-top"><svg class="glyph" aria-hidden="true"><use href="#glyph-receipt"></use></svg><span class="why-no">02</span></div>
-          <h3>주력 3종 + MRO 통합 발주, 계산서는 한 장</h3>
-          <p>공업용 랩·스파이럴탭·보루에 공구·용접·안전·약품을 한 번에 발주하고 세금계산서 한 장으로 정산합니다.</p>
+          <h3>전 품목 통합 발주, 계산서는 한 장</h3>
+          <p>각종 공구·포장자재·용접·안전·볼트·약품을 거래처 여러 곳에 나눌 필요 없이 한 번에 발주하고 세금계산서 한 장으로 정산합니다.</p>
         </article>
         <article class="why-card">
           <div class="why-top"><svg class="glyph" aria-hidden="true"><use href="#glyph-tag"></use></svg><span class="why-no">03</span></div>
           <h3>거래처 맞춤 단가 · 월말 정산</h3>
-          <p>랩·탭·보루는 규격과 물량에 맞춘 거래처 단가를 적용하고, 월말 정산 일정도 협의해 드립니다.</p>
+          <p>규격과 물량에 맞춘 거래처 단가를 적용하고, 월말 정산 일정도 협의해 드립니다.</p>
         </article>
         <article class="why-card">
           <div class="why-top"><svg class="glyph" aria-hidden="true"><use href="#glyph-briefcase"></use></svg><span class="why-no">04</span></div>
-          <h3>국내외 메이저 브랜드 취급</h3>
-          <p>스파이럴탭 OSG·야마와(YAMAWA), 랩 오성·SQ, 3M, BOSCH, DeWALT, SMATO, 머천트맨, 미츠도요, Peacock 등 국내외 브랜드를 모두 취급합니다.</p>
+          <h3>크레텍 · 국내외 메이저 브랜드 취급</h3>
+          <p>크레텍 전자카탈로그 전 품목은 물론 OSG·야마와·3M·BOSCH·DeWALT·SMATO·미츠도요·오성·SQ 등 국내외 브랜드를 모두 취급합니다.</p>
         </article>
       </div>
     </div>
@@ -660,8 +746,8 @@ input:focus-visible, textarea:focus-visible { outline: none; }
   <section class="section" id="catalog" aria-labelledby="catTitle">
     <div class="wrap">
       <div class="sec-head">
-        <h2 id="catTitle">취급 품목 카탈로그</h2>
-        <p>주력 품목(랩·스파이럴탭·보루)이 맨 앞에 있습니다. 품목 카드를 누르면 견적 바구니에 담깁니다. 찾는 품목이 없으면 직접 입력하세요. 단가는 문의 후 10분 안에 회신합니다.</p>
+        <h2 id="catTitle">대표 취급 품목 (간편 담기)</h2>
+        <p>자주 찾는 공구·포장자재·안전·용접·볼트·약품 대표 41품목입니다. 카드를 누르면 견적 바구니에 담깁니다. 없는 품목은 위 <b>크레텍 전자카탈로그</b>에서 찾아 코드로 담아 주세요.</p>
       </div>
 
       <div class="cat-toolbar">
@@ -678,7 +764,7 @@ input:focus-visible, textarea:focus-visible { outline: none; }
         </div>
         <label class="search" for="q">
           <svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg>
-          <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="품목·규격 검색 (예: 랩, 스파이럴탭, 보루)">
+          <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="품목·규격 검색 (예: 공구, 랩, 장갑, 볼트, 탭)">
         </label>
       </div>
 
@@ -1021,7 +1107,7 @@ input:focus-visible, textarea:focus-visible { outline: none; }
     <div class="wrap">
       <div class="sec-head">
         <h2 id="areaTitle">납품 가능 권역 · 오시는 길</h2>
-        <p>시화·반월공단은 당일·익일 직납, 안산·화성·평택·음성은 일정 협의 후 직납합니다. 그 외 지역은 택배 또는 대량 주문 시 직납 가능합니다.</p>
+        <p>시화·반월·안산·인천·화성·평택 공단을 중심으로 직납하며, 음성 및 그 외 지역도 일정 협의·택배로 납품합니다.</p>
       </div>
 
       <div class="area-grid">
@@ -1029,11 +1115,11 @@ input:focus-visible, textarea:focus-visible { outline: none; }
           <h3><svg class="glyph" aria-hidden="true"><use href="#glyph-map-pin"></use></svg>납품 가능 권역</h3>
           <div class="zone-grid">
             <div class="zone"><svg class="glyph" aria-hidden="true"><use href="#glyph-map-pin"></use></svg><span><b>시화공단</b><small>당일·익일 직납</small></span></div>
-            <div class="zone"><svg class="glyph" aria-hidden="true"><use href="#glyph-map-pin"></use></svg><span><b>반월공단</b><small>당일·익일 직납</small></span></div>
-            <div class="zone"><svg class="glyph" aria-hidden="true"><use href="#glyph-map-pin"></use></svg><span><b>안산공단</b><small>직납 (일정 협의)</small></span></div>
-            <div class="zone"><svg class="glyph" aria-hidden="true"><use href="#glyph-map-pin"></use></svg><span><b>화성공단</b><small>직납 (일정 협의)</small></span></div>
+            <div class="zone"><svg class="glyph" aria-hidden="true"><use href="#glyph-map-pin"></use></svg><span><b>안산·반월공단</b><small>당일·익일 직납</small></span></div>
+            <div class="zone"><svg class="glyph" aria-hidden="true"><use href="#glyph-map-pin"></use></svg><span><b>인천</b><small>직납 (일정 협의)</small></span></div>
+            <div class="zone"><svg class="glyph" aria-hidden="true"><use href="#glyph-map-pin"></use></svg><span><b>화성</b><small>직납 (일정 협의)</small></span></div>
             <div class="zone"><svg class="glyph" aria-hidden="true"><use href="#glyph-map-pin"></use></svg><span><b>평택</b><small>직납 (일정 협의)</small></span></div>
-            <div class="zone"><svg class="glyph" aria-hidden="true"><use href="#glyph-map-pin"></use></svg><span><b>음성</b><small>직납 (일정 협의)</small></span></div>
+            <div class="zone"><svg class="glyph" aria-hidden="true"><use href="#glyph-map-pin"></use></svg><span><b>음성 · 기타</b><small>협의 직납 · 택배</small></span></div>
           </div>
           <p class="zone-note"><b>그 외 지역</b> — 택배 출고 또는 대량 주문 시 직납 가능합니다. 방문·픽업 전에는 전화로 재고를 확인해 주세요.</p>
         </div>
@@ -1455,7 +1541,59 @@ input:focus-visible, textarea:focus-visible { outline: none; }
   });
 
   mainCards.forEach(function (c) {
-    c.addEventListener('click', function () { togglePick(c.dataset.id); });
+    c.addEventListener('click', function () {
+      var jumpCat = c.dataset.jumpCat;
+      if (jumpCat) {
+        activeCat = jumpCat;
+        tabs.forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.cat === jumpCat ? 'true' : 'false'); });
+        applyFilter();
+        var catSec = document.getElementById('catalog');
+        if (catSec) catSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      if (c.dataset.id) togglePick(c.dataset.id);
+    });
+  });
+
+  $$('[data-jump-cat]').forEach(function (el) {
+    if (el.classList.contains('maincard')) return;
+    el.addEventListener('click', function () {
+      var jumpCat = el.dataset.jumpCat;
+      if (!jumpCat) return;
+      activeCat = jumpCat;
+      tabs.forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.cat === jumpCat ? 'true' : 'false'); });
+      applyFilter();
+    });
+  });
+
+  /* ---------- 크레텍 전자카탈로그 빠른 담기 ---------- */
+  var ebCode = $('#ebCode');
+  var ebName = $('#ebName');
+  var ebQty = $('#ebQty');
+  var ebAdd = $('#ebAdd');
+  function addEbookItem() {
+    var code = ebCode ? ebCode.value.replace(/\s+/g, ' ').trim() : '';
+    var name = ebName ? ebName.value.replace(/\s+/g, ' ').trim() : '';
+    if (!code && !name) { toast('상품코드(페이지) 또는 품명을 적어 주세요.'); if (ebCode) ebCode.focus(); return; }
+    var label = '[크레텍] ' + [code, name].filter(Boolean).join(' · ');
+    if (label.length > 80) label = label.slice(0, 80);
+    var q = clampQty(ebQty ? ebQty.value : 1);
+    if (customs.length >= 50) { toast('직접 입력은 50줄까지 추가할 수 있습니다.'); return; }
+    customs.push({ cid: 'c' + (customSeq++), name: label, qty: q, unit: '개' });
+    persistCustoms();
+    if (ebCode) ebCode.value = '';
+    if (ebName) ebName.value = '';
+    if (ebQty) ebQty.value = '1';
+    renderAll();
+    if (ebCode) ebCode.focus();
+    toast('크레텍 카탈로그 상품을 견적 바구니에 담았습니다.');
+  }
+  if (ebAdd) ebAdd.addEventListener('click', addEbookItem);
+  [ebCode, ebName, ebQty].forEach(function (el) {
+    if (!el) return;
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); addEbookItem(); }
+    });
   });
 
   tabs.forEach(function (t) {
